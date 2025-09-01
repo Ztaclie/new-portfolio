@@ -1,30 +1,24 @@
-import { FC, useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useInfo } from "../context/InfoContext";
 import { useAppSelector } from "../store/hooks";
 import { useTypewriter } from "../hooks/useTypewriter";
-import { useLoading } from "../context/LoadingContext";
-import { Link as ScrollLink } from "react-scroll";
 
 interface TerminalProps {
   onCommandComplete: () => void;
 }
 
-const Terminal: React.FC<TerminalProps> = ({ onCommandComplete }) => {
+const Terminal: React.FC<TerminalProps> = () => {
   const { info } = useInfo();
   const darkMode = useAppSelector((state) => state.theme.darkMode);
   const [currentCommand, setCurrentCommand] = useState("");
   const [currentOutput, setCurrentOutput] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
-  const { setLoadedSection } = useLoading();
   const [manualCommand, setManualCommand] = useState<string | null>(null);
 
   const { displayText: typedCommand, isTyping: isTypingCommand } =
     useTypewriter(currentCommand, 50);
-  const { displayText: typedOutput, isTyping: isTypingOutput } = useTypewriter(
-    currentOutput,
-    30,
-    { startDelay: isTypingCommand ? Infinity : 0 }
-  );
+  const { displayText: typedOutput } = useTypewriter(currentOutput, 30, {
+    startDelay: isTypingCommand ? Infinity : 0,
+  });
 
   const getCommandAndOutput = (viewing: string) => {
     switch (viewing) {
@@ -58,85 +52,13 @@ const Terminal: React.FC<TerminalProps> = ({ onCommandComplete }) => {
   };
 
   useEffect(() => {
-    const { command, output } = getCommandAndOutput(info.currentlyViewing);
+    const { command, output } = getCommandAndOutput(
+      info.currentlyViewing ?? ""
+    );
     setCurrentCommand(manualCommand || command);
     setCurrentOutput(output);
     setManualCommand(null);
   }, [info.currentlyViewing, manualCommand]);
-
-  useEffect(() => {
-    const isTerminalTyping = isTypingCommand || isTypingOutput;
-    // You can create a callback prop or context to handle this
-    // For example: onTypingStatusChange(isTerminalTyping);
-  }, [isTypingCommand, isTypingOutput]);
-
-  const handleTypingComplete = (command: string) => {
-    // Remove any whitespace and convert to lowercase for consistent matching
-    const cleanCommand = command.trim().toLowerCase();
-
-    // Log for debugging
-    console.log("Command completed:", cleanCommand);
-
-    // Match commands more flexibly
-    if (cleanCommand.includes("skills") || cleanCommand.includes("./skills")) {
-      console.log("Loading skills section...");
-      setLoadedSection("skills");
-    }
-    if (
-      cleanCommand.includes("projects") ||
-      cleanCommand.includes("./projects")
-    ) {
-      console.log("Loading projects section...");
-      setLoadedSection("projects");
-    }
-    if (
-      cleanCommand.includes("contact") ||
-      cleanCommand.includes("./contact")
-    ) {
-      console.log("Loading contact section...");
-      setLoadedSection("contact");
-    }
-  };
-
-  const handleCommand = (command: string) => {
-    const section = command.split(" ")[1]?.replace("./", "");
-    if (section) setLoadedSection(section);
-  };
-
-  // Add this useEffect for testing
-  useEffect(() => {
-    // Simulate command completion after 2 seconds
-    const timer = setTimeout(() => {
-      console.log("Testing: Loading skills section...");
-      setLoadedSection("skills");
-
-      setTimeout(() => {
-        console.log("Testing: Loading projects section...");
-        setLoadedSection("projects");
-
-        setTimeout(() => {
-          console.log("Testing: Loading contact section...");
-          setLoadedSection("contact");
-        }, 1000);
-      }, 1000);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleNavClick = useCallback(
-    (section: string) => {
-      const commands = {
-        intro: "cd /about-me",
-        skills: "ls ./skills",
-        projects: "ls ./projects",
-        contact: "cat contact.txt",
-      };
-      setManualCommand(commands[section as keyof typeof commands]);
-      setLoadedSection(section); // Ensure the section is loaded on button click
-    },
-    [setLoadedSection]
-  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -149,7 +71,7 @@ const Terminal: React.FC<TerminalProps> = ({ onCommandComplete }) => {
   }, []);
 
   return (
-    <div className="fixed top-24 right-4 w-[32rem] h-[calc(100vh-8rem)]">
+    <div className="fixed top-24 right-4 w-[32rem] h-[calc(50vh-5rem)]">
       <div
         className={`w-full h-full ${
           darkMode ? "bg-dracula-background" : "bg-white"
@@ -192,44 +114,6 @@ const Terminal: React.FC<TerminalProps> = ({ onCommandComplete }) => {
               visitor@portfolio:~$ █
             </div>
           </div>
-        </div>
-        <div className="h-14 border-t border-cyan-500/20 flex items-center justify-center gap-4 px-4">
-          <ScrollLink
-            to="intro"
-            smooth={true}
-            duration={500}
-            className="cyber-button text-sm py-1"
-            onClick={() => handleNavClick("intro")}
-          >
-            About
-          </ScrollLink>
-          <ScrollLink
-            to="skills"
-            smooth={true}
-            duration={500}
-            className="cyber-button text-sm py-1"
-            onClick={() => handleNavClick("skills")}
-          >
-            Skills
-          </ScrollLink>
-          <ScrollLink
-            to="projects"
-            smooth={true}
-            duration={500}
-            className="cyber-button text-sm py-1"
-            onClick={() => handleNavClick("projects")}
-          >
-            Projects
-          </ScrollLink>
-          <ScrollLink
-            to="contact"
-            smooth={true}
-            duration={500}
-            className="cyber-button text-sm py-1"
-            onClick={() => handleNavClick("contact")}
-          >
-            Contact
-          </ScrollLink>
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ const IntroSection: FC = () => {
         role: "Full Stack Web Developer",
         location: "Konya, Türkiye",
         description:
-          "I'm a Full-Stack Web Developer and Product Manager at Clomosy, with 2 years of experience in Delphi FMX and web development.",
+          "I'm a Full-Stack Developer and Product Manager at Clomosy, with 3 years of experience in Delphi FMX and development.",
       });
     }
   }, [inView]);

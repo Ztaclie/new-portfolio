@@ -21,7 +21,7 @@ const ContactSection: FC = () => {
           linkedin: "https://www.linkedin.com/in/mehmet-emin-demirci-ztac/",
           instagram: "https://instagram.com/cyber_ztac",
         },
-        email: "eminfeg@gmail.com",
+        email: "contact.emindemirci@gmail.com",
       });
     }
   }, [inView]);
