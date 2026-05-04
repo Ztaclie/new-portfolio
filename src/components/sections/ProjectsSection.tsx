@@ -5,37 +5,18 @@ import { RocketLaunchIcon } from "@heroicons/react/24/outline";
 import { useLoading } from "../../context/LoadingContext";
 
 const ProjectsSection: FC = () => {
-  const { updateInfo, setCurrentlyViewing, info } = useInfo();
-  const { loadedSections } = useLoading();
+  const { setCurrentlyViewing, info } = useInfo();
+  const { loadedSections, setLoadedSection } = useLoading();
   const { ref, inView } = useInView({ threshold: 0.5 });
 
   const isLoaded = loadedSections.includes("projects");
 
   useEffect(() => {
     if (inView) {
+      setLoadedSection("projects");
       setCurrentlyViewing("projects");
-      updateInfo({
-        projects: [
-          {
-            name: "FinanceZtac",
-            description: "A JavaScript-based finance application",
-            tech: ["JavaScript"],
-          },
-          {
-            name: "Clomosy Development",
-            description:
-              "Contributing to cross-platform development with Delphi FMX",
-            tech: ["Delphi FMX", "Mobile Development"],
-          },
-          {
-            name: "Portfolio Website",
-            description: "Personal portfolio built with React and TypeScript",
-            tech: ["React", "TypeScript", "Tailwind CSS"],
-          },
-        ],
-      });
     }
-  }, [inView]);
+  }, [inView, setCurrentlyViewing, setLoadedSection]);
 
   if (!isLoaded) {
     return (

@@ -5,19 +5,15 @@ import { WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
 import { useLoading } from "../../context/LoadingContext";
 
 const SkillsSection: FC = () => {
-  const { updateInfo, setCurrentlyViewing } = useInfo();
-  const { loadedSections } = useLoading();
+  const { updateInfo, setCurrentlyViewing, info } = useInfo();
+  const { loadedSections, setLoadedSection } = useLoading();
   const { ref, inView } = useInView({ threshold: 0.5 });
 
   const isLoaded = loadedSections.includes("skills");
 
   useEffect(() => {
-    console.log("Skills section loaded state:", isLoaded);
-    console.log("Current loaded sections:", loadedSections);
-  }, [isLoaded, loadedSections]);
-
-  useEffect(() => {
     if (inView) {
+      setLoadedSection("skills");
       setCurrentlyViewing("skills");
       updateInfo({
         skills: [
@@ -42,7 +38,7 @@ const SkillsSection: FC = () => {
         ],
       });
     }
-  }, [inView]);
+  }, [inView, setCurrentlyViewing, setLoadedSection, updateInfo]);
 
   if (!isLoaded) {
     return (
@@ -68,17 +64,15 @@ const SkillsSection: FC = () => {
           <h2 className="text-3xl font-bold cyber-gradient-text">Skills</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {["TypeScript", "React", "Node.js", "Redux", "Tailwind CSS"].map(
-            (skill, index) => (
-              <div
-                key={skill}
-                className="cyber-card animate-slideUp bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-500/50 transition-transform hover:scale-110"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                {skill}
-              </div>
-            )
-          )}
+          {(info.skills ?? []).map((skill, index) => (
+            <div
+              key={skill}
+              className="cyber-card animate-slideUp bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-500/50 transition-transform hover:scale-110"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              {skill}
+            </div>
+          ))}
         </div>
       </div>
     </section>

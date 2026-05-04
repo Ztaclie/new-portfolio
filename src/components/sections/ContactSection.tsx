@@ -7,13 +7,14 @@ import { useLoading } from "../../context/LoadingContext";
 
 const ContactSection: FC = () => {
   const { updateInfo, setCurrentlyViewing, info } = useInfo();
-  const { loadedSections } = useLoading();
+  const { loadedSections, setLoadedSection } = useLoading();
   const { ref, inView } = useInView({ threshold: 0.5 });
 
   const isLoaded = loadedSections.includes("contact");
 
   useEffect(() => {
     if (inView) {
+      setLoadedSection("contact");
       setCurrentlyViewing("contact");
       updateInfo({
         social: {
@@ -24,7 +25,7 @@ const ContactSection: FC = () => {
         email: "contact.emindemirci@gmail.com",
       });
     }
-  }, [inView]);
+  }, [inView, setCurrentlyViewing, setLoadedSection, updateInfo]);
 
   if (!isLoaded) {
     return (

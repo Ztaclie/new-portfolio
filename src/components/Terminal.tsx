@@ -3,11 +3,7 @@ import { useInfo } from "../context/InfoContext";
 import { useAppSelector } from "../store/hooks";
 import { useTypewriter } from "../hooks/useTypewriter";
 
-interface TerminalProps {
-  onCommandComplete: () => void;
-}
-
-const Terminal: React.FC<TerminalProps> = () => {
+const Terminal: React.FC = () => {
   const { info } = useInfo();
   const darkMode = useAppSelector((state) => state.theme.darkMode);
   const [currentCommand, setCurrentCommand] = useState("");

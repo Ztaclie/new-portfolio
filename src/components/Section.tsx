@@ -2,6 +2,7 @@ import React from "react";
 
 interface SectionProps {
   isLoading: boolean;
+  children?: React.ReactNode;
 }
 
 const Section: React.FC<SectionProps> = ({ isLoading, children }) => {
